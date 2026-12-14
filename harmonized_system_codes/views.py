@@ -3,16 +3,14 @@
 Ref: https://www.django-rest-framework.org/api-guide/views/
 """
 
-from rest_framework import permissions
 import django_filters.rest_framework.filters as rest_filters
-from django_filters.rest_framework.filterset import FilterSet
-
 import part.models as part_models
-
 from data_exporter.mixins import DataExportViewMixin
+from django_filters.rest_framework.filterset import FilterSet
 from InvenTree.filters import SEARCH_ORDER_FILTER
 from InvenTree.mixins import ListCreateAPI, RetrieveUpdateDestroyAPI
 from InvenTree.permissions import RolePermission
+from rest_framework import permissions
 
 from .models import HarmonizedSystemCode
 from .serializers import HarmonizedSystemCodeSerializer

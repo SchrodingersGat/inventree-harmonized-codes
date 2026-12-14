@@ -6,13 +6,13 @@ This file is where you can define any custom database models.
 - Don't forget to register your models in the admin interface if needed!
 """
 
-from django.db import models
 from django.contrib.auth.models import Group
 from django.core.exceptions import ValidationError
+from django.db import models
 from django.utils.translation import gettext_lazy as _
 
-from part.models import PartCategory
 from company.models import Company
+from part.models import PartCategory
 
 
 class HarmonizedSystemCode(models.Model):
@@ -24,6 +24,10 @@ class HarmonizedSystemCode(models.Model):
         app_label = "harmonized_system_codes"
         verbose_name = _("Harmonized System Code")
         verbose_name_plural = _("Harmonized System Codes")
+
+    def __str__(self):
+        """Return a string representation of the HS code."""
+        return str(self.code)
 
     @classmethod
     def check_user_permission(cls, user, permission) -> bool:
@@ -38,6 +42,7 @@ class HarmonizedSystemCode(models.Model):
         """
 
         from plugin import registry
+
         from . import PLUGIN_SLUG
 
         plugin = registry.get_plugin(PLUGIN_SLUG)
@@ -73,7 +78,8 @@ class HarmonizedSystemCode(models.Model):
 
         # Ensure the code is unique for the given category and customer
         if (
-            HarmonizedSystemCode.objects.filter(
+            HarmonizedSystemCode.objects
+            .filter(
                 category=self.category,
                 customer=self.customer,
             )
@@ -96,6 +102,7 @@ class HarmonizedSystemCode(models.Model):
         """
 
         from plugin import registry
+
         from . import PLUGIN_SLUG
 
         if not self.country:
@@ -130,7 +137,8 @@ class HarmonizedSystemCode(models.Model):
         # No match - raise validation error with the name of the selection list
         name = country_list.name
         raise ValidationError({
-            "country": _(f"Country code does not exist in the {name} selection list")
+            "country": _("Country code does not exist in the %(name)s selection list")
+            % {"name": name}
         })
 
     code = models.CharField(
