@@ -37,7 +37,7 @@ class HarmonizedSystemCode(models.Model):
             permission: The type of permission being checked (e.g. 'view', 'add', 'change', 'delete')
         """
 
-        from plugin.registry import registry
+        from plugin import registry
         from . import PLUGIN_SLUG
 
         plugin = registry.get_plugin(PLUGIN_SLUG)
@@ -95,7 +95,7 @@ class HarmonizedSystemCode(models.Model):
         ensure the provided country value is valid.
         """
 
-        from plugin.registry import registry
+        from plugin import registry
         from . import PLUGIN_SLUG
 
         if not self.country:
