@@ -1,12 +1,10 @@
 """Helper function for the HarmonizedSystemCodes plugin."""
 
-from typing import Optional
-
 from .models import HarmonizedSystemCode
 
 
 def get_harmonized_code(
-    part, customer=None, country: Optional[str] = None
+    part, customer=None, country: str | None = None
 ) -> HarmonizedSystemCode:
     """Retrieve the harmonized system code for a given part and optional customer.
 

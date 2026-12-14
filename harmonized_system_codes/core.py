@@ -3,7 +3,6 @@
 from django.contrib.auth.models import Group
 
 from plugin import InvenTreePlugin
-
 from plugin.mixins import (
     AppMixin,
     EventMixin,
@@ -83,20 +82,19 @@ class HarmonizedSystemCodes(
 
     def process_event(self, event: str, *args, **kwargs) -> None:
         """Process the provided event."""
-        ...
 
     def add_report_context(
         self, report_instance, model_instance, request, context, **kwargs
     ):
         """Add custom context data to a report rendering context."""
-        ...
 
     # Custom URL endpoints (from UrlsMixin)
     # Ref: https://docs.inventree.org/en/latest/plugins/mixins/urls/
     def setup_urls(self):
         """Configure custom URL endpoints for this plugin."""
         from django.urls import path
-        from .views import HarmonizedSystemCodeList, HarmonizedSystemCodeDetail
+
+        from .views import HarmonizedSystemCodeDetail, HarmonizedSystemCodeList
 
         return [
             # Provide path to a simple custom view - replace this with your own views
@@ -118,8 +116,8 @@ class HarmonizedSystemCodes(
 
         from company.models import Company
 
-        target_model = context.get("target_model", None)
-        target_id = context.get("target_id", None)
+        target_model = context.get("target_model")
+        target_id = context.get("target_id")
 
         # Always display on the admin center
         if target_model == "admincenter":
@@ -138,12 +136,8 @@ class HarmonizedSystemCodes(
             except (Company.DoesNotExist, ValueError):
                 return False
 
-        # Display for part categories
-        if target_model == "partcategory" and target_id:
-            return True
-
-        # Default: do not display
-        return False
+        # Display for part categories (otherwise, do not display)
+        return bool(target_model == "partcategory" and target_id)
 
     # Custom UI panels
     def get_ui_panels(self, request, context: dict, **kwargs):

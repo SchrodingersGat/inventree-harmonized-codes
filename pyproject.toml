@@ -17,7 +17,7 @@ authors = [
 readme = "README.md"
 license = "MIT"
 keywords = ["inventree", "plugin"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 dependencies = [
     # Enter your plugin library dependencies here
 ]
@@ -36,7 +36,7 @@ HarmonizedSystemCodes = "harmonized_system_codes.core:HarmonizedSystemCodes"
 where = [""]
 
 [tool.setuptools.dynamic]
-version = {attr = "harmonized_system_codes.PLUGIN_VERSION"} 
+version = {attr = "harmonized_system_codes.PLUGIN_VERSION"}
 
 [tool.ruff]
 exclude = [
@@ -50,4 +50,41 @@ exclude = [
     ".env",
 ]
 
-src=["harmonized_system_codes"]
+src = ["harmonized_system_codes"]
+target-version = "py311"
+
+[tool.ruff.lint]
+# Explicit rule selection, so that new ruff releases do not change the checks
+select = ["B", "C4", "DJ", "F", "FA", "I", "INT", "PIE", "PLE", "RUF", "SIM", "UP", "W"]
+ignore = [
+    # - RUF012 - Mutable class attributes should be annotated with typing.ClassVar
+    #   (standard pattern for Django / DRF class attributes)
+    "RUF012",
+    # - B904 - Within an `except` clause, raise exceptions with `raise ... from err`
+    "B904",
+    # - DJ001 - Avoid null=True on string fields (changing this requires a migration)
+    "DJ001",
+    # - DJ012 - Django model body ordering
+    "DJ012",
+    # - RUF067 - __init__ module should only contain docstrings and re-exports
+    #   (PLUGIN_VERSION / PLUGIN_SLUG live in __init__.py)
+    "RUF067",
+    # - RUF201 - Rule code used instead of rule name
+    #   (codes are kept for compatibility with the ruff version pinned in pre-commit)
+    "RUF201",
+]
+
+[tool.ruff.lint.isort]
+split-on-trailing-comma = false
+combine-as-imports = false
+section-order = [
+    "future",
+    "standard-library",
+    "django",
+    "third-party",
+    "first-party",
+    "local-folder",
+]
+
+[tool.ruff.lint.isort.sections]
+"django" = ["django"]

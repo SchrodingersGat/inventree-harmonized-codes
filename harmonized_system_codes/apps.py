@@ -10,4 +10,3 @@ class HarmonizedSystemCodesConfig(AppConfig):
 
     def ready(self):
         """This function is called whenever the HarmonizedSystemCodes plugin is loaded."""
-        ...
